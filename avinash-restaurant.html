@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avinash Restaurant — Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-dark: #D45500;
+    --saffron-light: #FF8C35;
+    --green: #138808;
+    --dark: #1A0A00;
+    --card: #FFF8F0;
+    --cream: #FFF3E0;
+    --warm: #FFF8F2;
+    --muted: #9E7B5A;
+    --border: rgba(255,107,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--warm);
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(160deg, #1A0A00 60%, #3D1A00);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B00' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px 0;
+    gap: 14px;
+    position: relative;
+  }
+
+  .logo-circle {
+    width: 68px;
+    height: 68px;
+    background: var(--saffron);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(255,107,0,0.25), 0 8px 32px rgba(255,107,0,0.4);
+    animation: pulse-glow 2.5s infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255,107,0,0.25), 0 8px 32px rgba(255,107,0,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(255,107,0,0.15), 0 8px 40px rgba(255,107,0,0.6); }
+  }
+
+  .hero-text { text-align: left; }
+
+  .resto-name {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.9rem;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .resto-name span { color: var(--saffron); }
+
+  .resto-sub {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .indian-flag-bar {
+    display: flex;
+    height: 5px;
+    margin: 16px 0 0;
+  }
+  .flag-saffron { flex: 1; background: #FF9933; }
+  .flag-white   { flex: 1; background: #fff; }
+  .flag-green   { flex: 1; background: #138808; }
+
+  /* STICKY CART BAR */
+  .cart-bar {
+    background: var(--saffron);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.4);
+  }
+  .cart-bar.visible { transform: translateY(0); opacity: 1; }
+
+  .cart-info { color: #fff; font-size: 0.82rem; font-weight: 500; }
+  .cart-info strong { font-size: 1rem; }
+
+  .view-btn {
+    background: #fff;
+    color: var(--saffron-dark);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .view-btn:hover { transform: scale(1.05); }
+
+  /* CATEGORIES */
+  .cat-scroll {
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+  }
+  .cat-scroll::-webkit-scrollbar { display: none; }
+
+  .cat-pill {
+    background: transparent;
+    border: 1.5px solid #ddd;
+    color: #888;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .cat-pill.active, .cat-pill:hover {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: #fff;
+  }
+
+  /* MENU */
+  .menu-wrap { padding: 0 12px 130px; }
+
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 4px 10px;
+  }
+
+  .sec-icon { font-size: 1.4rem; }
+
+  .sec-title {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.25rem;
+    color: var(--saffron-dark);
+  }
+
+  .sec-line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(to right, var(--saffron), transparent);
+  }
+
+  .items-list { display: flex; flex-direction: column; gap: 8px; }
+
+  /* MENU CARD */
+  .mcard {
+    background: var(--card);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .mcard.in-cart {
+    border-color: var(--saffron);
+    box-shadow: 0 2px 12px rgba(255,107,0,0.15);
+  }
+
+  .veg-dot {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  .veg-dot.veg { border-color: var(--green); }
+  .veg-dot.veg::after { content: ''; width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+  .veg-dot.nonveg { border-color: #c0392b; }
+  .veg-dot.nonveg::after { content: ''; width: 7px; height: 7px; background: #c0392b; border-radius: 50%; }
+
+  .item-emoji { font-size: 2.2rem; width: 48px; text-align: center; flex-shrink: 0; }
+
+  .item-body { flex: 1; min-width: 0; padding-right: 18px; }
+  .item-name { font-weight: 600; font-size: 0.88rem; color: var(--dark); }
+  .item-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+  .item-price {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--saffron-dark);
+    margin-top: 4px;
+    font-family: 'Yatra One', cursive;
+  }
+
+  .item-ctrl { flex-shrink: 0; display: flex; align-items: center; gap: 2px; }
+
+  .qbtn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--saffron);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1;
+  }
+  .qbtn:hover { background: var(--saffron-dark); transform: scale(1.12); }
+  .qbtn.minus { background: #333; }
+  .qbtn.minus:hover { background: #111; }
+
+  .qdisplay {
+    width: 28px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--dark);
+  }
+
+  /* MODAL */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .backdrop.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--warm);
+    border-radius: 22px 22px 0 0;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 20px 36px;
+    transform: translateY(40px);
+    transition: transform 0.4s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .backdrop.open .modal { transform: translateY(0); }
+
+  .modal-handle {
+    width: 38px; height: 4px;
+    background: #ccc; border-radius: 2px;
+    margin: 0 auto 18px;
+  }
+
+  .modal-title {
+    font-family: 'Yatra One', cursive;
+    font-size: 1.5rem;
+    color: var(--saffron-dark);
+    margin-bottom: 3px;
+  }
+  .modal-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 18px; }
+
+  .order-list { list-style: none; }
+  .o-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    gap: 10px;
+  }
+  .o-name { font-weight: 600; font-size: 0.85rem; }
+  .o-qty { font-size: 0.73rem; color: var(--muted); }
+  .o-price { font-weight: 700; color: var(--saffron-dark); font-size: 0.88rem; white-space: nowrap; }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0 0;
+    font-weight: 700;
+    font-size: 1rem;
+    border-top: 2px solid var(--saffron);
+    margin-top: 6px;
+  }
+  .total-label { font-family: 'Yatra One', cursive; font-size: 1.1rem; }
+  .total-val { color: var(--saffron-dark); font-family: 'Yatra One', cursive; font-size: 1.2rem; }
+
+  /* INPUTS */
+  .field { margin: 16px 0 0; }
+  .field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    background: #fff;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--saffron); }
+  .field textarea { resize: none; }
+
+  /* WHATSAPP BTN */
+  .wa-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #25D366, #1ebe5d);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,0.55); }
+
+  .clear-btn {
+    width: 100%;
+    background: transparent;
+    color: #c0392b;
+    border: none;
+    padding: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .privacy {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark);
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    z-index: 500;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .empty-msg {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* OPEN/CLOSE BADGE */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin: 10px auto 16px;
+    display: flex;
+    width: fit-content;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: #4cde80;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .spicy { font-size: 0.65rem; color: #e74c3c; margin-left: 2px; }
+
+  @media(min-width:480px){
+    .items-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="logo-circle">🍛</div>
+    <div class="hero-text">
+      <div class="resto-name">Avinash <span>Restaurant</span></div>
+      <div class="resto-sub">Authentic Indian Cuisine · Delhi</div>
+    </div>
+  </div>
+  <div class="status-badge" style="margin: 10px auto 0; width: fit-content; display: flex;">
+    <div class="status-dot"></div>
+    Open Now · Breakfast to Dinner
+  </div>
+  <div class="indian-flag-bar"></div>
+</div>
+
+<!-- CART BAR -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-info">🛒 <strong id="cartCount">0</strong> items · <strong id="cartTotal">₹0</strong></div>
+  <button class="view-btn" onclick="openModal()">देखें / View Order →</button>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cat-scroll" id="catNav"></div>
+
+<!-- MENU -->
+<div class="menu-wrap" id="menuWrap"></div>
+
+<!-- ORDER MODAL -->
+<div class="backdrop" id="backdrop" onclick="outsideClose(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🧾 आपका ऑर्डर</div>
+    <div class="modal-sub">Order review करें फिर WhatsApp पर भेजें</div>
+
+    <div id="orderSummary"></div>
+
+    <div class="field">
+      <label>टेबल नंबर / Table No. *</label>
+      <input id="tableNo" placeholder="जैसे: Table 5 या अपना नाम" />
+    </div>
+
+    <div class="field">
+      <label>Special Request (optional)</label>
+      <textarea id="specialReq" rows="2" placeholder="जैसे: कम मसाला, extra roti, no onion..."></textarea>
+    </div>
+
+    <button class="wa-btn" onclick="sendWhatsApp()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp पर Order भेजें
+    </button>
+
+    <button class="clear-btn" onclick="clearCart()">🗑️ Cart खाली करें</button>
+
+    <div class="privacy">🔒 कोई login नहीं · कोई data save नहीं · 100% private</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================
+// RESTAURANT CONFIG
+// =============================================
+const CONFIG = {
+  name: "Avinash Restaurant",
+  whatsapp: "919899564860", // 91 = India country code
+  currency: "₹",
+  address: "Delhi"
+};
+
+// =============================================
+// FULL MENU — Indian & North Indian
+// =============================================
+const MENU = [
+  {
+    id: "breakfast",
+    icon: "🌅",
+    title: "Breakfast / नाश्ता",
+    items: [
+      { id:"b1", e:"🍵", name:"Chai", hindi:"चाय", desc:"Adrak wali kadak chai", price:15, veg:true },
+      { id:"b2", e:"☕", name:"Special Masala Chai", hindi:"मसाला चाय", desc:"Elaichi, adrak, dalchini", price:20, veg:true },
+      { id:"b3", e:"🥛", name:"Lassi (Sweet/Salty)", hindi:"लस्सी", desc:"Thick dahi lassi, chilled", price:40, veg:true },
+      { id:"b4", e:"🫓", name:"Aloo Paratha", hindi:"आलू पराठा", desc:"With butter & achaar", price:60, veg:true },
+      { id:"b5", e:"🫓", name:"Gobhi Paratha", hindi:"गोभी पराठा", desc:"Stuffed cauliflower paratha", price:65, veg:true },
+      { id:"b6", e:"🍳", name:"Bread Omelette", hindi:"ब्रेड ऑमलेट", desc:"2 egg, butter toast", price:55, veg:false },
+      { id:"b7", e:"🥣", name:"Poha", hindi:"पोहा", desc:"Kanda poha with sev & lemon", price:40, veg:true },
+      { id:"b8", e:"🥞", name:"Idli Sambar", hindi:"इडली सांभर", desc:"2 soft idli with sambar & chutney", price:50, veg:true },
+    ]
+  },
+  {
+    id: "roti",
+    icon: "🫓",
+    title: "Roti & Bread / रोटी",
+    items: [
+      { id:"r1", e:"🫓", name:"Tandoori Roti", hindi:"तंदूरी रोटी", desc:"Whole wheat, tandoor baked", price:20, veg:true },
+      { id:"r2", e:"🧈", name:"Butter Naan", hindi:"बटर नान", desc:"Soft naan with butter", price:35, veg:true },
+      { id:"r3", e:"🫓", name:"Garlic Naan", hindi:"गार्लिक नान", desc:"Fresh garlic & coriander", price:45, veg:true },
+      { id:"r4", e:"🫓", name:"Lachha Paratha", hindi:"लच्छा पराठा", desc:"Crispy layered paratha", price:40, veg:true },
+      { id:"r5", e:"🍞", name:"Plain Kulcha", hindi:"कुलचा", desc:"Soft maida kulcha", price:30, veg:true },
+    ]
+  },
+  {
+    id: "veg",
+    icon: "🥬",
+    title: "Veg Main Course / सब्ज़ी",
+    items: [
+      { id:"v1", e:"🥘", name:"Dal Makhani", hindi:"दाल मखनी", desc:"Slow cooked black dal with cream", price:140, veg:true },
+      { id:"v2", e:"🍛", name:"Paneer Butter Masala", hindi:"पनीर बटर मसाला", desc:"Rich tomato gravy, fresh paneer", price:180, veg:true },
+      { id:"v3", e:"🥗", name:"Palak Paneer", hindi:"पालक पनीर", desc:"Creamy spinach with soft paneer", price:170, veg:true },
+      { id:"v4", e:"🍛", name:"Shahi Paneer", hindi:"शाही पनीर", desc:"Royal cashew & cream gravy", price:190, veg:true },
+      { id:"v5", e:"🥘", name:"Chole Masala", hindi:"छोले मसाला", desc:"Spicy punjabi chickpeas 🌶️", price:130, veg:true, spicy:true },
+      { id:"v6", e:"🥕", name:"Mix Veg Sabzi", hindi:"मिक्स वेज", desc:"Seasonal vegetables, home style", price:120, veg:true },
+      { id:"v7", e:"🍛", name:"Aloo Jeera", hindi:"आलू जीरा", desc:"Simple cumin potato curry", price:110, veg:true },
+      { id:"v8", e:"🥘", name:"Kadai Paneer", hindi:"कड़ाई पनीर", desc:"Bell peppers, onion, capsicum 🌶️", price:185, veg:true, spicy:true },
+      { id:"v9", e:"🫘", name:"Dal Tadka", hindi:"दाल तड़का", desc:"Yellow dal with ghee tadka", price:110, veg:true },
+      { id:"v10",e:"🧅", name:"Matar Mushroom", hindi:"मटर मशरूम", desc:"Peas & mushroom in masala", price:155, veg:true },
+    ]
+  },
+  {
+    id: "nonveg",
+    icon: "🍗",
+    title: "Non-Veg / नॉन-वेज",
+    items: [
+      { id:"n1", e:"🍗", name:"Butter Chicken", hindi:"बटर चिकन", desc:"Classic creamy tomato chicken", price:220, veg:false },
+      { id:"n2", e:"🍛", name:"Chicken Curry", hindi:"चिकन करी", desc:"Desi masala, home style", price:200, veg:false },
+      { id:"n3", e:"🍛", name:"Mutton Rogan Josh", hindi:"मटन रोगन जोश", desc:"Kashmiri spiced mutton 🌶️", price:300, veg:false, spicy:true },
+      { id:"n4", e:"🥘", name:"Egg Curry", hindi:"अंडा करी", desc:"2 eggs in spicy onion gravy 🌶️", price:130, veg:false, spicy:true },
+      { id:"n5", e:"🍗", name:"Chicken Tikka Masala", hindi:"चिकन टिक्का मसाला", desc:"Tandoor tikka in rich masala", price:250, veg:false },
+      { id:"n6", e:"🦐", name:"Kadai Chicken", hindi:"कड़ाई चिकन", desc:"Spicy wok-tossed chicken 🌶️", price:230, veg:false, spicy:true },
+    ]
+  },
+  {
+    id: "rice",
+    icon: "🍚",
+    title: "Rice & Biryani / चावल",
+    items: [
+      { id:"rc1", e:"🍚", name:"Steamed Rice", hindi:"उबले चावल", desc:"Plain basmati rice", price:60, veg:true },
+      { id:"rc2", e:"🍛", name:"Jeera Rice", hindi:"जीरा राइस", desc:"Cumin tempered basmati", price:80, veg:true },
+      { id:"rc3", e:"🍛", name:"Veg Biryani", hindi:"वेज बिरयानी", desc:"Dum cooked, raita included", price:150, veg:true },
+      { id:"rc4", e:"🍗", name:"Chicken Biryani", hindi:"चिकन बिरयानी", desc:"Hyderabadi style, raita included", price:220, veg:false },
+      { id:"rc5", e:"🥩", name:"Mutton Biryani", hindi:"मटन बिरयानी", desc:"Full dum, slow cooked", price:280, veg:false },
+    ]
+  },
+  {
+    id: "starters",
+    icon: "🔥",
+    title: "Starters / स्टार्टर",
+    items: [
+      { id:"s1", e:"🥙", name:"Paneer Tikka", hindi:"पनीर टिक्का", desc:"Tandoor grilled, mint chutney", price:160, veg:true },
+      { id:"s2", e:"🍟", name:"Aloo Tikki", hindi:"आलू टिक्की", desc:"Crispy potato patty, chutneys", price:60, veg:true },
+      { id:"s3", e:"🍗", name:"Chicken Tikka", hindi:"चिकन टिक्का", desc:"Tandoori marinated, 6 pcs", price:200, veg:false },
+      { id:"s4", e:"🧅", name:"Onion Bhaji", hindi:"प्याज़ भजी", desc:"Crispy fried onion fritters", price:70, veg:true },
+      { id:"s5", e:"🍤", name:"Fish Fry", hindi:"मछली फ्राई", desc:"Spiced, deep fried 🌶️", price:180, veg:false, spicy:true },
+      { id:"s6", e:"🥘", name:"Papdi Chaat", hindi:"पापड़ी चाट", desc:"Curd, tamarind, green chutney", price:80, veg:true },
+    ]
+  },
+  {
+    id: "thali",
+    icon: "🍽️",
+    title: "Thali / थाली",
+    items: [
+      { id:"th1", e:"🍽️", name:"Veg Thali", hindi:"वेज थाली", desc:"2 sabzi + dal + rice + 3 roti + salad + raita", price:180, veg:true },
+      { id:"th2", e:"🍽️", name:"Non-Veg Thali", hindi:"नॉन-वेज थाली", desc:"Chicken curry + dal + rice + 3 roti + salad", price:240, veg:false },
+      { id:"th3", e:"🍽️", name:"Special Thali", hindi:"स्पेशल थाली", desc:"Paneer + 2 sabzi + dal + rice + 4 roti + sweet", price:220, veg:true },
+    ]
+  },
+  {
+    id: "sweets",
+    icon: "🍮",
+    title: "Dessert & Drinks / मिठाई",
+    items: [
+      { id:"sw1", e:"🍮", name:"Gulab Jamun", hindi:"गुलाब जामुन", desc:"2 pcs, warm syrup", price:50, veg:true },
+      { id:"sw2", e:"🍚", name:"Kheer", hindi:"खीर", desc:"Rice pudding with cardamom", price:60, veg:true },
+      { id:"sw3", e:"🧁", name:"Gajar Halwa", hindi:"गाजर का हलवा", desc:"Seasonal, with dry fruits", price:70, veg:true },
+      { id:"sw4", e:"🥤", name:"Mango Lassi", hindi:"मैंगो लस्सी", desc:"Thick, sweet, chilled", price:60, veg:true },
+      { id:"sw5", e:"🥤", name:"Buttermilk (Chaas)", hindi:"छाछ", desc:"Spiced masala chaas", price:30, veg:true },
+      { id:"sw6", e:"🍵", name:"Filter Coffee", hindi:"फ़िल्टर कॉफी", desc:"South Indian style", price:35, veg:true },
+    ]
+  }
+];
+
+// =============================================
+// STATE
+// =============================================
+let cart = JSON.parse(localStorage.getItem("avinash_cart") || "{}");
+
+const save = () => localStorage.setItem("avinash_cart", JSON.stringify(cart));
+const total = () => Object.values(cart).reduce((s,i) => s + i.qty*i.price, 0);
+const count = () => Object.values(cart).reduce((s,i) => s + i.qty, 0);
+
+// =============================================
+// RENDER MENU
+// =============================================
+function renderAll() {
+  const nav = document.getElementById("catNav");
+  const wrap = document.getElementById("menuWrap");
+  nav.innerHTML = "";
+  wrap.innerHTML = "";
+
+  MENU.forEach((sec, idx) => {
+    // pill
+    const pill = document.createElement("button");
+    pill.className = "cat-pill" + (idx===0?" active":"");
+    pill.textContent = sec.icon + " " + sec.title.split("/")[0].trim();
+    pill.onclick = () => {
+      document.getElementById("sec-"+sec.id).scrollIntoView({behavior:"smooth",block:"start"});
+      document.querySelectorAll(".cat-pill").forEach(p=>p.classList.remove("active"));
+      pill.classList.add("active");
+    };
+    nav.appendChild(pill);
+
+    // section
+    const div = document.createElement("div");
+    div.id = "sec-"+sec.id;
+
+    div.innerHTML = `<div class="sec-header">
+      <span class="sec-icon">${sec.icon}</span>
+      <div class="sec-title">${sec.title}</div>
+      <div class="sec-line"></div>
+    </div>`;
+
+    const list = document.createElement("div");
+    list.className = "items-list";
+
+    sec.items.forEach(item => list.appendChild(makeCard(item)));
+    div.appendChild(list);
+    wrap.appendChild(div);
+  });
+}
+
+function makeCard(item) {
+  const inCart = cart[item.id];
+  const card = document.createElement("div");
+  card.className = "mcard" + (inCart ? " in-cart" : "");
+  card.id = "card-"+item.id;
+
+  card.innerHTML = `
+    <div class="veg-dot ${item.veg ? 'veg' : 'nonveg'}"></div>
+    <div class="item-emoji">${item.e}</div>
+    <div class="item-body">
+      <div class="item-name">${item.name} <span style="font-size:0.72rem;color:#888;font-weight:400">${item.hindi}</span>${item.spicy?'<span class="spicy">🌶️</span>':''}</div>
+      <div class="item-desc">${item.desc}</div>
+      <div class="item-price">₹${item.price}</div>
+    </div>
+    <div class="item-ctrl" id="ctrl-${item.id}">${ctrlHTML(item)}</div>
+  `;
+  return card;
+}
+
+function ctrlHTML(item) {
+  const q = cart[item.id]?.qty || 0;
+  if (q === 0) return `<button class="qbtn" onclick="add('${item.id}')">+</button>`;
+  return `
+    <button class="qbtn minus" onclick="rem('${item.id}')">−</button>
+    <div class="qdisplay">${q}</div>
+    <button class="qbtn" onclick="add('${item.id}')">+</button>
+  `;
+}
+
+function refreshCard(id) {
+  const all = MENU.flatMap(s=>s.items);
+  const item = all.find(i=>i.id===id);
+  if (!item) return;
+  const ctrl = document.getElementById("ctrl-"+id);
+  if (ctrl) ctrl.innerHTML = ctrlHTML(item);
+  const card = document.getElementById("card-"+id);
+  if (card) card.className = "mcard" + (cart[id] ? " in-cart" : "");
+}
+
+function updateBar() {
+  const c = count(), t = total();
+  document.getElementById("cartCount").textContent = c;
+  document.getElementById("cartTotal").textContent = "₹"+t;
+  document.getElementById("cartBar").className = "cart-bar" + (c>0?" visible":"");
+}
+
+// =============================================
+// CART ACTIONS
+// =============================================
+function add(id) {
+  const item = MENU.flatMap(s=>s.items).find(i=>i.id===id);
+  if (!item) return;
+  if (!cart[id]) cart[id] = {name:item.name, price:item.price, qty:0, e:item.e};
+  cart[id].qty++;
+  save(); refreshCard(id); updateBar();
+  showToast(item.e+" "+item.name+" added!");
+}
+
+function rem(id) {
+  if (!cart[id]) return;
+  cart[id].qty--;
+  if (cart[id].qty <= 0) delete cart[id];
+  save(); refreshCard(id); updateBar();
+}
+
+function clearCart() {
+  cart = {};
+  save();
+  renderAll();
+  updateBar();
+  closeModal();
+  showToast("🗑️ Cart खाली हो गया");
+}
+
+// =============================================
+// MODAL
+// =============================================
+function openModal() {
+  renderSummary();
+  document.getElementById("backdrop").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("backdrop").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function outsideClose(e) {
+  if (e.target === document.getElementById("backdrop")) closeModal();
+}
+
+function renderSummary() {
+  const el = document.getElementById("orderSummary");
+  const items = Object.values(cart);
+  if (items.length === 0) {
+    el.innerHTML = `<div class="empty-msg">🛒 Cart empty है। पहले items add करें।</div>`;
+    return;
+  }
+  let html = '<ul class="order-list">';
+  items.forEach(i => {
+    html += `<li class="o-item">
+      <div><div class="o-name">${i.e} ${i.name}</div><div class="o-qty">x${i.qty} × ₹${i.price}</div></div>
+      <div class="o-price">₹${i.qty*i.price}</div>
+    </li>`;
+  });
+  html += "</ul>";
+  html += `<div class="total-row"><span class="total-label">कुल Total</span><span class="total-val">₹${total()}</span></div>`;
+  el.innerHTML = html;
+}
+
+// =============================================
+// WHATSAPP SEND
+// =============================================
+function sendWhatsApp() {
+  const items = Object.values(cart);
+  if (items.length === 0) { showToast("⚠️ पहले items add करें!"); return; }
+
+  const table = document.getElementById("tableNo").value.trim();
+  const note = document.getElementById("specialReq").value.trim();
+
+  if (!table) {
+    document.getElementById("tableNo").style.borderColor = "#e74c3c";
+    document.getElementById("tableNo").focus();
+    setTimeout(() => document.getElementById("tableNo").style.borderColor = "", 2000);
+    showToast("⚠️ Table number या नाम डालें!");
+    return;
+  }
+
+  const now = new Date();
+  const time = now.toLocaleTimeString("hi-IN", {hour:"2-digit", minute:"2-digit"});
+  const date = now.toLocaleDateString("hi-IN", {weekday:"short", day:"numeric", month:"short"});
+
+  let msg = `🍛 *AVINASH RESTAURANT — NEW ORDER*\n`;
+  msg += `📍 *${table}*  |  🕐 ${time}, ${date}\n`;
+  msg += `${"━".repeat(26)}\n\n`;
+
+  items.forEach(i => {
+    msg += `${i.e} *${i.name}* × ${i.qty}  →  ₹${i.qty * i.price}\n`;
+  });
+
+  msg += `\n${"━".repeat(26)}\n`;
+  msg += `💰 *कुल TOTAL: ₹${total()}*\n`;
+
+  if (note) msg += `\n📝 *Special Request:* ${note}\n`;
+
+  msg += `\n_Avinash Restaurant QR Menu से भेजा गया_ 🙏`;
+
+  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+  showToast("✅ WhatsApp खुल रहा है...");
+}
+
+// =============================================
+// TOAST
+// =============================================
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+// =============================================
+// INIT
+// =============================================
+renderAll();
+updateBar();
+</script>
+</body>
+</html>
